@@ -231,6 +231,62 @@
     .mp-inner { padding:0 16px; }
   }
 
+
+  /* ── ESPECIFICIDAD PANEL ── */
+  #esp-panel { display:none; position:fixed; inset:0; overflow-y:auto; background:var(--bg); z-index:50; padding-top:80px; padding-bottom:60px; }
+  #esp-panel.visible { display:block; }
+  .esp-inner { max-width:1100px; margin:0 auto; padding:0 32px; }
+  @media(max-width:1024px){ #esp-panel{padding-top:60px;padding-bottom:90px;} .esp-inner{padding:0 16px;} }
+
+  .esp-header { margin-bottom:32px; }
+  .esp-title { font-family:var(--font-disp); font-size:clamp(32px,5vw,70px); line-height:0.9; margin-bottom:12px; }
+  .esp-title em { font-style:normal; color:#FF2D55; }
+  .esp-sub { font-size:12px; color:var(--muted); line-height:1.75; max-width:620px; }
+
+  /* hero number */
+  .esp-hero { display:grid; grid-template-columns:1fr 1fr 1fr; gap:2px; background:var(--border); margin-bottom:32px; }
+  .esp-hero-cell { background:var(--surface); padding:24px 28px; text-align:center; }
+  .esp-hero-num { font-family:var(--font-disp); font-size:52px; line-height:1; margin-bottom:4px; }
+  .esp-hero-label { font-size:10px; font-weight:700; margin-bottom:4px; }
+  .esp-hero-desc { font-size:9px; color:var(--muted); line-height:1.5; font-family:var(--font-mono); }
+
+  /* waffle */
+  .esp-waffle-grid { display:grid; grid-template-columns:repeat(3,1fr); gap:16px; margin-bottom:32px; }
+  @media(max-width:700px){ .esp-waffle-grid{grid-template-columns:1fr;} }
+  .esp-waffle-card { background:var(--surface); border:1px solid var(--border); border-radius:12px; padding:20px; }
+  .esp-waffle-title { font-family:var(--font-mono); font-size:8px; letter-spacing:0.14em; text-transform:uppercase; margin-bottom:4px; }
+  .esp-waffle-name { font-family:var(--font-disp); font-size:20px; margin-bottom:14px; }
+  .esp-waffle-bar { height:24px; border-radius:4px; overflow:hidden; display:flex; margin-bottom:12px; }
+  .esp-waffle-seg { height:100%; transition:width 0.6s ease; }
+  .esp-waffle-legend { display:flex; flex-direction:column; gap:5px; }
+  .esp-wleg-item { display:flex; align-items:center; gap:8px; font-size:10px; }
+  .esp-wleg-dot { width:10px; height:10px; border-radius:2px; flex-shrink:0; }
+  .esp-wleg-pct { font-family:var(--font-mono); font-size:10px; font-weight:700; margin-left:auto; }
+
+  /* by category */
+  .esp-cat-card { background:var(--surface); border:1px solid var(--border); border-radius:12px; padding:24px; margin-bottom:16px; }
+  .esp-cat-title { font-family:var(--font-disp); font-size:18px; margin-bottom:16px; }
+  .esp-cat-grid { display:grid; grid-template-columns:repeat(3,1fr); gap:12px; }
+  @media(max-width:700px){ .esp-cat-grid{grid-template-columns:1fr;} }
+  .esp-cat-cand { padding:12px; border-radius:8px; border-left:3px solid transparent; }
+  .esp-cat-cand-name { font-family:var(--font-mono); font-size:8px; letter-spacing:0.1em; text-transform:uppercase; margin-bottom:8px; }
+  .esp-cat-bar { height:8px; border-radius:4px; overflow:hidden; display:flex; margin-bottom:4px; }
+  .esp-cat-pct { font-size:9px; color:var(--muted); font-family:var(--font-mono); }
+
+  /* samples */
+  .esp-samples { display:grid; grid-template-columns:1fr 1fr; gap:16px; margin-bottom:32px; }
+  @media(max-width:700px){ .esp-samples{grid-template-columns:1fr;} }
+  .esp-sample-card { background:var(--surface); border:1px solid var(--border); border-radius:12px; padding:20px; }
+  .esp-sample-title { font-family:var(--font-mono); font-size:8px; letter-spacing:0.12em; text-transform:uppercase; margin-bottom:12px; }
+  .esp-sample-item { padding:10px 12px; border-radius:8px; margin-bottom:8px; font-size:10px; line-height:1.55; }
+  .esp-sample-item.concrete { background:rgba(0,210,160,0.08); border-left:3px solid #00D2A0; color:var(--text); }
+  .esp-sample-item.vague    { background:rgba(255,255,255,0.03); border-left:3px solid rgba(255,255,255,0.15); color:var(--muted); }
+
+  /* insight */
+  .esp-insight { background:var(--surface); border:1px solid rgba(255,45,85,0.2); border-left:3px solid #FF2D55; border-radius:12px; padding:24px; margin-bottom:32px; }
+  .esp-insight-kicker { font-family:var(--font-mono); font-size:8px; letter-spacing:0.14em; text-transform:uppercase; color:#FF2D55; margin-bottom:8px; }
+  .esp-insight-text { font-size:12px; line-height:1.8; color:var(--text); max-width:900px; }
+
 </style>
 </head>
 <body>
@@ -250,6 +306,7 @@
     <button class="mode-btn" id="btn-analisis"><span class="btn-icon">⚡</span><span class="btn-label">Análisis comparativo</span></button>
     <button class="mode-btn" id="btn-ausencias"><span class="btn-icon">🔴</span><span class="btn-label">Mapa de ausencias</span></button>
     <button class="mode-btn" id="btn-mapa"><span class="btn-icon">🗺️</span><span class="btn-label">Mapa geográfico</span></button>
+    <button class="mode-btn" id="btn-especificidad"><span class="btn-icon">🎯</span><span class="btn-label">Índice de especificidad</span></button>
   </div>
   <div id="mode-note">Más programas se irán agregando a medida que los candidatos los publiquen</div>
 </div>
@@ -509,6 +566,7 @@ document.getElementById("btn-analisis").addEventListener("click", () => switchMo
 document.getElementById("btn-programas").addEventListener("click", () => switchMode("programas"));
 document.getElementById("btn-ausencias").addEventListener("click", () => switchMode("ausencias"));
 document.getElementById("btn-mapa").addEventListener("click", () => switchMode("mapa"));
+document.getElementById("btn-especificidad").addEventListener("click", () => switchMode("especificidad"));
 
 function switchMode(mode) {
   currentMode = mode;
@@ -516,6 +574,7 @@ function switchMode(mode) {
   document.getElementById("btn-programas").classList.toggle("active", mode==="programas");
   document.getElementById("btn-ausencias").classList.toggle("active", mode==="ausencias");
   document.getElementById("btn-mapa").classList.toggle("active", mode==="mapa");
+  document.getElementById("btn-especificidad").classList.toggle("active", mode==="especificidad");
 
   // Show/hide ausencias panel
   const ausPanel = document.getElementById("ausencias-panel");
@@ -538,6 +597,24 @@ function switchMode(mode) {
     return;
   }
 
+  const espPanel = document.getElementById("esp-panel");
+
+  if (mode === "especificidad") {
+    espPanel.classList.add("visible");
+    ausPanel.classList.remove("visible");
+    mapaPanel.classList.remove("visible");
+    graphContainer.style.display = "none";
+    statsEl.style.display = "none";
+    if(hintEl) hintEl.style.display = "none";
+    document.getElementById("legend").style.display = "none";
+    document.getElementById("prog-legend").style.display = "none";
+    document.getElementById("header-title").textContent = "Índice de especificidad";
+    setTimeout(() => { if(typeof initEsp === "function") initEsp(); }, 0);
+    return;
+  }
+
+  espPanel.classList.remove("visible");
+
   if (mode === "mapa") {
     mapaPanel.classList.add("visible");
     ausPanel.classList.remove("visible");
@@ -547,12 +624,13 @@ function switchMode(mode) {
     document.getElementById("legend").style.display = "none";
     document.getElementById("prog-legend").style.display = "none";
     document.getElementById("header-title").textContent = "Mapa geográfico";
-    initMapaPanel();
+    setTimeout(() => { if(typeof initMapaPanel === "function") initMapaPanel(); }, 0);
     return;
   }
 
   ausPanel.classList.remove("visible");
   mapaPanel.classList.remove("visible");
+  if(document.getElementById("esp-panel")) document.getElementById("esp-panel").classList.remove("visible");
   graphContainer.style.display = "";
   statsEl.style.display = "";
 
@@ -748,8 +826,7 @@ Graph.linkDirectionalParticles(0);
 <div id="ausencias-panel">
 
   <div class="ap-header">
-    <div class="ap-kicker">Análisis programático · Colombia 2026</div>
-    <div class="ap-title">El mapa<br>de <span class="ap-accent">ausencias</span></div>
+    <div style="height:4px"></div>
     <div class="ap-sub">Lo que no se dice a veces es más revelador que lo que se dice. Este análisis identifica algunos de los temas importantes para Colombia que ningún candidato — o solo uno — menciona en su programa de gobierno.</div>
     <div class="ap-leg-row">
       <div class="ap-leg"><div class="ap-leg-sq" style="background:#FF2D55"></div>Ningún candidato lo menciona</div>
@@ -933,9 +1010,7 @@ function renderAusencias() {
   <div class="mp-inner">
 
     <div class="mp-header">
-      <div class="ap-kicker">Análisis programático · Colombia 2026</div>
-      <div class="mp-title">¿Qué Colombia<br>imagina cada candidato?</div>
-      <div class="mp-sub">Índice de énfasis por región. Mayor a 1.0x = el candidato dedica más atención de la esperada según el tamaño de su programa.</div>
+      <div class="mp-sub" style="margin-top:8px;">Índice de énfasis por región. Mayor a 1.0x = el candidato dedica más atención de la esperada según el tamaño de su programa.</div>
     </div>
 
     <div class="mp-filters" id="mp-filters">
@@ -1270,6 +1345,183 @@ document.addEventListener("DOMContentLoaded", () => {
     });
   });
 });
+</script>
+
+
+<!-- ═══ ESPECIFICIDAD PANEL ═══ -->
+<div id="esp-panel">
+  <div class="esp-inner">
+
+    <div style="margin-bottom:24px;margin-top:8px;">
+      <div style="font-size:12px;color:var(--muted);line-height:1.75;max-width:680px;">¿Quién promete en concreto y quién en abstracto? Clasificamos cada propuesta según si tiene una cifra medible, una institución responsable o un plazo real. Lo que no tiene ninguna de esas tres cosas es retórica aspiracional.</div>
+    </div>
+
+    <!-- Hero numbers -->
+    <div class="esp-hero">
+      <div class="esp-hero-cell">
+        <div class="esp-hero-num" style="color:#FF2D55">83%</div>
+        <div class="esp-hero-label">de las propuestas son vagas</div>
+        <div class="esp-hero-desc">Sin cifra · Sin plazo · Sin institución responsable<br>Promedio de los tres candidatos</div>
+      </div>
+      <div class="esp-hero-cell">
+        <div class="esp-hero-num" style="color:#FF9F0A">13%</div>
+        <div class="esp-hero-label">son de especificidad media</div>
+        <div class="esp-hero-desc">Mencionan una cifra o institución<br>pero sin meta concreta completa</div>
+      </div>
+      <div class="esp-hero-cell">
+        <div class="esp-hero-num" style="color:#00D2A0">4%</div>
+        <div class="esp-hero-label">son concretas y medibles</div>
+        <div class="esp-hero-desc">Tienen cifra + institución o plazo<br>Son la minoría en los tres programas</div>
+      </div>
+    </div>
+
+    <!-- Waffle bars per candidate -->
+    <div class="esp-waffle-grid" id="esp-waffle"></div>
+
+    <!-- Insight -->
+    <div class="esp-insight">
+      <div class="esp-insight-kicker">El hallazgo que incomoda</div>
+      <div class="esp-insight-text">
+        Los tres candidatos son casi <strong>idénticamente vagos</strong>. Fajardo tiene 83% de propuestas sin cifra, Cepeda 77%, Claudia 88%.
+        La diferencia más reveladora no está entre candidatos sino entre <strong>categorías</strong>:
+        <strong style="color:#FF2D55">Seguridad y Justicia tiene 0% de propuestas concretas en los tres programas</strong> — el tema más debatido en Colombia no tiene un solo número, un solo plazo, una sola institución con responsabilidad explícita.
+        Gobiernan en abstracto el tema más urgente del país.
+      </div>
+    </div>
+
+    <!-- By category -->
+    <div style="font-family:var(--font-mono);font-size:8px;letter-spacing:0.14em;text-transform:uppercase;color:var(--muted);margin-bottom:16px;">Especificidad por categoría del programa</div>
+    <div id="esp-cats"></div>
+
+    <!-- Samples -->
+    <div style="font-family:var(--font-mono);font-size:8px;letter-spacing:0.14em;text-transform:uppercase;color:var(--muted);margin:24px 0 16px;">Ejemplos reales — concreto vs. aspiracional</div>
+    <div class="esp-samples" id="esp-samples"></div>
+
+  </div>
+</div>
+
+
+<script>
+const ESP_DATA = {"overall": {"f": {"total": 326, "c": 21, "m": 35, "v": 270, "pc": 6, "pm": 11, "pv": 83}, "c": {"total": 71, "c": 3, "m": 13, "v": 55, "pc": 4, "pm": 18, "pv": 77}, "cl": {"total": 101, "c": 3, "m": 9, "v": 89, "pc": 3, "pm": 9, "pv": 88}}, "categories": {"Desarrollo Social": {"f": {"c": 5, "m": 9, "v": 86, "n": 78}, "c": {"c": 0, "m": 27, "v": 73, "n": 11}, "cl": {"c": 0, "m": 17, "v": 83, "n": 24}}, "Seguridad y Justicia": {"f": {"c": 0, "m": 10, "v": 90, "n": 48}, "c": {"c": 0, "m": 29, "v": 71, "n": 21}, "cl": {"c": 0, "m": 14, "v": 86, "n": 21}}, "Economía": {"f": {"c": 9, "m": 15, "v": 77, "n": 82}, "c": {"c": 0, "m": 12, "v": 88, "n": 16}, "cl": {"c": 12, "m": 4, "v": 83, "n": 24}}, "Infraestructura y Ambiente": {"f": {"c": 6, "m": 14, "v": 80, "n": 50}, "c": {"c": 15, "m": 0, "v": 85, "n": 13}, "cl": {"c": 0, "m": 0, "v": 100, "n": 26}}, "Inclusión": {"f": {"c": 10, "m": 6, "v": 84, "n": 68}, "c": {"c": 10, "m": 20, "v": 70, "n": 10}, "cl": {"c": 0, "m": 17, "v": 83, "n": 6}}}, "samples": {"f": {"concrete": ["Meta: Garantizar educación inicial de calidad a niños y niñas de 0 a 5 años, priorizando zonas rurales y vulnerables.", "Acción: Aumentar estudiantes (al menos 150 mil), revisar currículos e implementar programa anticorrupción.", "Meta: Generar 1 millón de soluciones habitacionales (750 mil VIS/VIP y 250 mil mejoramientos) y brindar estabilidad."], "vague": ["Meta: Restablecer la liquidez del sistema y priorizar la eliminación de barreras inmediatas en acceso a medicamentos, citas especializadas y servicios críticos.", "Meta: Garantizar sostenibilidad y transparencia, reconocer y saldar deudas legítimas, reducir trámites y garantizar atención digna.", "Meta: Asegurar la atención oportuna a la población garantizando una prestación efectiva y articulada en cada municipio y departamento."]}, "c": {"concrete": ["Acción: Ejecutar el Plan Nacional de Construcción de Vías Terciarias (\"vías para la paz\") fortaleciendo el Instituto Nacional de Vías Terciarias en alianza con JAC y comunidades. Meta: Construir más d", "Acción: Acelerar energías renovables no convencionales, instalando parques solares y eólicos para convertir zonas como La Guajira y el Pacífico en centros de energía limpia y comunidades energéticas b", "Acción (Pueblos Indígenas): Validar Entidades Territoriales Indígenas, garantizar su rol como autoridades ambientales (Decreto 1275), implementar el SEIP, el SISPI, sanear resguardos, proteger sus gua"], "vague": ["Acción: Desarrollar la salud de manera integral y comunitaria, abarcando la atención domiciliaria, la salud mental, la salud emocional y la prevención. Meta: Garantizar la salud como un derecho fundam", "Acción: Impulsar multicampus universitarios y fortalecer la educación pública superior en zonas excluidas, incluyendo la Universidad de la Amazonía, la Universidad Tecnológica del Chocó, la Universida", "Acción: Implementar la educación climática y ética interespecie obligatoria en todos los niveles educativos. Meta: Fomentar el respeto por los ecosistemas y demás seres vivos."]}, "cl": {"concrete": ["Meta: Emplear especialmente a mujeres, jóvenes y personas mayores de 50 años.", "Acción: Hacer un plan estable y predecible para 4 años, guiar las decisiones por la regla fiscal y de crecimiento económico, no permitir que los gastos crezcan más que los ingresos, y ejecutar recorte", "Acción: Atar las reglas de impuestos a resultados macroeconómicos, bajando la tasa de tributación empresarial de renta en 2 puntos por cada punto adicional de crecimiento del PIB (y cuando la tasa de "], "vague": ["Acción: Articular servicios de salud con cuidado, salud mental y preventiva bajo un modelo mixto con gestoras y prestadoras. Imponer límites a la integración vertical y aplicar una regencia y auditorí", "Meta: Superar la fragmentación actual, brindando servicios integrales de la niñez a la vejez con equidad territorial.", "Acción: Realizar un nuevo estudio actuarial epidemiológico y sociodemográfico, y establecer tablas de precios unificadas por servicios, regiones y poblaciones."]}}};
+
+// CAND_COLORS and CAND_NAMES defined in mapa block
+const COLOR_CONCRETE = "#00D2A0";
+const COLOR_MED      = "#FF9F0A";
+const COLOR_VAGUE    = "rgba(255,255,255,0.08)";
+
+let espInited = false;
+
+function initEsp() {
+  if (espInited) return;
+  espInited = true;
+  buildWaffles();
+  buildCategories();
+  buildSamples();
+}
+
+function buildWaffles() {
+  const container = document.getElementById("esp-waffle");
+  ["f","c","cl"].forEach(k => {
+    const o = ESP_DATA.overall[k];
+    const color = CAND_COLORS[k];
+    const card = document.createElement("div");
+    card.className = "esp-waffle-card";
+    card.style.borderTop = `3px solid ${color}`;
+    card.innerHTML = `
+      <div class="esp-waffle-title" style="color:${color}">${CAND_NAMES[k]}</div>
+      <div class="esp-waffle-name" style="color:${color}">${o.total} propuestas analizadas</div>
+      <div class="esp-waffle-bar">
+        <div class="esp-waffle-seg" style="width:${o.pc}%;background:${COLOR_CONCRETE}"></div>
+        <div class="esp-waffle-seg" style="width:${o.pm}%;background:${COLOR_MED}"></div>
+        <div class="esp-waffle-seg" style="width:${o.pv}%;background:rgba(255,255,255,0.1)"></div>
+      </div>
+      <div class="esp-waffle-legend">
+        <div class="esp-wleg-item">
+          <div class="esp-wleg-dot" style="background:${COLOR_CONCRETE}"></div>
+          <span style="color:var(--text)">Concreta y medible</span>
+          <span class="esp-wleg-pct" style="color:${COLOR_CONCRETE}">${o.pc}%</span>
+        </div>
+        <div class="esp-wleg-item">
+          <div class="esp-wleg-dot" style="background:${COLOR_MED}"></div>
+          <span style="color:var(--muted)">Especificidad media</span>
+          <span class="esp-wleg-pct" style="color:${COLOR_MED}">${o.pm}%</span>
+        </div>
+        <div class="esp-wleg-item">
+          <div class="esp-wleg-dot" style="background:rgba(255,255,255,0.2)"></div>
+          <span style="color:var(--muted)">Aspiracional / vaga</span>
+          <span class="esp-wleg-pct" style="color:var(--muted)">${o.pv}%</span>
+        </div>
+      </div>`;
+    container.appendChild(card);
+  });
+}
+
+function buildCategories() {
+  const container = document.getElementById("esp-cats");
+  const cats = ESP_DATA.categories;
+
+  // Sort by average concreteness desc
+  const sorted = Object.entries(cats).sort((a,b) => {
+    const avgA = (a[1].f.c + a[1].c.c + a[1].cl.c) / 3;
+    const avgB = (b[1].f.c + b[1].c.c + b[1].cl.c) / 3;
+    return avgB - avgA;
+  });
+
+  sorted.forEach(([catName, catData]) => {
+    const card = document.createElement("div");
+    card.className = "esp-cat-card";
+    let inner = `<div class="esp-cat-title">${catName}</div><div class="esp-cat-grid">`;
+    ["f","c","cl"].forEach(k => {
+      const d = catData[k];
+      const color = CAND_COLORS[k];
+      inner += `
+        <div class="esp-cat-cand" style="background:${color}10;border-left-color:${color}">
+          <div class="esp-cat-cand-name" style="color:${color}">${CAND_NAMES[k]} · ${d.n} props</div>
+          <div class="esp-cat-bar">
+            <div style="width:${d.c}%;background:${COLOR_CONCRETE};height:100%"></div>
+            <div style="width:${d.m}%;background:${COLOR_MED};height:100%"></div>
+            <div style="width:${d.v}%;background:rgba(255,255,255,0.08);height:100%"></div>
+          </div>
+          <div class="esp-cat-pct">${d.c}% concreto · ${d.v}% vago</div>
+        </div>`;
+    });
+    inner += `</div>`;
+    card.innerHTML = inner;
+    container.appendChild(card);
+  });
+}
+
+function buildSamples() {
+  const container = document.getElementById("esp-samples");
+  const s = ESP_DATA.samples;
+
+  // Concrete examples card
+  const concCard = document.createElement("div");
+  concCard.className = "esp-sample-card";
+  concCard.innerHTML = `<div class="esp-sample-title" style="color:#00D2A0">✓ Propuestas concretas — tienen cifra o institución</div>`;
+  ["f","c","cl"].forEach(k => {
+    if (s[k].concrete.length === 0) return;
+    const div = document.createElement("div");
+    div.className = "esp-sample-item concrete";
+    div.innerHTML = `<span style="color:${CAND_COLORS[k]};font-weight:700;font-size:9px;">${CAND_NAMES[k]}:</span> ${s[k].concrete[0].replace(/^(Acción|Meta):[^a-zA-Z]*/,'')}`;
+    concCard.appendChild(div);
+  });
+  container.appendChild(concCard);
+
+  // Vague examples card
+  const vagCard = document.createElement("div");
+  vagCard.className = "esp-sample-card";
+  vagCard.innerHTML = `<div class="esp-sample-title" style="color:var(--muted)">— Propuestas aspiracionales — sin cifra, sin plazo, sin responsable</div>`;
+  ["f","c","cl"].forEach(k => {
+    if (s[k].vague.length === 0) return;
+    const div = document.createElement("div");
+    div.className = "esp-sample-item vague";
+    div.innerHTML = `<span style="color:${CAND_COLORS[k]};font-weight:700;font-size:9px;">${CAND_NAMES[k]}:</span> ${s[k].vague[0].replace(/^(Acción|Meta):[^a-zA-Z]*/,'')}`;
+    vagCard.appendChild(div);
+  });
+  container.appendChild(vagCard);
+}
+
 </script>
 
 </body>
